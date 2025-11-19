@@ -171,7 +171,7 @@ open class PermissionsService(val context: Context) : InternalModule, Permission
   override fun isPermissionPresentInManifest(permission: String): Boolean {
     try {
       context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)?.run {
-        return requestedPermissions!!.contains(permission)
+        return requestedPermissions.contains(permission)
       }
       return false
     } catch (_: PackageManager.NameNotFoundException) {
